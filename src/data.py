@@ -24,7 +24,11 @@ OUT_OF_SAMPLE_START = "2019-01-01"
 # Bump deliberately (and re-pull) to extend the out-of-sample window.
 OUT_OF_SAMPLE_END = "2026-08-05"
 
-CACHE_DIR = "data/raw"
+# Anchored to the project root (one level above src/), not the caller's
+# cwd - otherwise running a notebook from notebooks/ would create (and
+# populate) a second, divergent cache directory instead of reusing this one.
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE_DIR = os.path.join(_PROJECT_ROOT, "data", "raw")
 
 _OOS_UNLOCKED = False  # module-level guard; resets on every fresh process/kernel
 
