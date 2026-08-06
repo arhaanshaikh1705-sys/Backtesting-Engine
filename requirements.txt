@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+yfinance>=0.2.40
+pytest>=7.4
+jupyter>=1.0
+ipykernel>=6.29
